@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BookPoint — discover stories that inspire. Browse books and place an order online.">
+  <title>BookPoint — Find Your Next Chapter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">A little more reading, a little more wonder. Welcome to BookPoint.</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="BookPoint home">book<span>point</span><i>.</i></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#books">Books</a><a href="#about">Our story</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-button" id="open-cart" aria-label="Open shopping bag">Bag <span id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR ONLINE BOOK NOOK</p>
+        <h1>Find your<br><em>next chapter.</em></h1>
+        <p class="hero-description">Stories to get lost in. Ideas to grow with. A good book is always a good place to start.</p>
+        <a class="button button-dark" href="#books">Explore the collection <span>↗</span></a>
+        <div class="hero-note"><span class="note-star">✳</span><span>Thoughtfully picked reads<br>for curious minds.</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-photo" role="img" aria-label="A cozy sunlit bookshop with shelves of books"></div>
+        <div class="photo-label">SLOW DOWN. OPEN A BOOK.</div>
+        <div class="floating-sticker">READ<br>MORE<br>WONDER.</div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="BookPoint motto"><span>GOOD BOOKS, GOOD DAYS</span><b>✳</b><span>TURN THE PAGE</span><b>✳</b><span>STAY CURIOUS</span><b>✳</b><span>GOOD BOOKS, GOOD DAYS</span></section>
+
+    <section class="section collection" id="books">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE BOOKSHELF</p><h2>Find something <em>beautiful.</em></h2></div>
+        <p class="section-intro">A small collection to start with — from timeless fiction to fresh perspectives.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter books">
+        <button class="filter active" data-filter="All">All books</button>
+        <button class="filter" data-filter="Fiction">Fiction</button>
+        <button class="filter" data-filter="Personal growth">Personal growth</button>
+        <button class="filter" data-filter="Mind & money">Mind & money</button>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="quote-band">
+      <span class="quote-mark">“</span>
+      <blockquote>A room without books is like a body without a soul.</blockquote>
+      <p>— CICERO</p>
+    </section>
+
+    <section class="about-section section" id="about">
+      <div class="about-image" role="img" aria-label="Books and coffee on a reading table"></div>
+      <div class="about-copy">
+        <p class="eyebrow">A NOTE FROM US</p>
+        <h2>More than pages.<br><em>A whole new world.</em></h2>
+        <p>BookPoint is a student-created online bookstore concept built around one simple idea: finding your next read should feel easy and inspiring.</p>
+        <p>We bring together memorable stories, useful ideas and a simple way to send an order. This demonstration project shows how a small business can use digital tools to connect with readers.</p>
+        <a class="text-link" href="#contact">Say hello <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="order-strip">
+      <div><p class="eyebrow">YOUR NEXT READ IS WAITING</p><h2>Ready to turn<br><em>the page?</em></h2></div>
+      <a class="button button-light" href="#books">Browse books <span>↗</span></a>
+    </section>
+
+    <section class="contact-section section" id="contact">
+      <div><p class="eyebrow">LET'S TALK BOOKS</p><h2>We're all <em>ears.</em></h2><p>Questions about a title or an order? Send us a note.</p></div>
+      <div class="contact-card"><span class="contact-icon">✳</span><div><strong>BookPoint — Online Bookstore</strong><p>Student project · Customer orders are for demonstration purposes.</p><a href="mailto:bookpoint.demo@example.com">bookpoint.demo@example.com</a></div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home">book<span>point</span><i>.</i></a><span>Every book opens a new world.</span><span>© <span id="year"></span> BookPoint · Student project</span></footer>
+
+  <div class="overlay" id="cart-overlay" hidden>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="drawer-head"><h2 id="cart-title">Your bag</h2><button class="icon-button" id="close-cart" aria-label="Close bag">×</button></div>
+      <div id="cart-items" class="cart-items"><p class="empty-cart">Your bag is waiting for a good story.</p></div>
+      <div class="cart-footer"><div class="total-line"><span>Subtotal</span><strong id="cart-total">0 UZS</strong></div><button class="button button-dark full-button" id="checkout-button">Continue to order <span>→</span></button><p class="tiny-note">Delivery costs, if any, are confirmed separately.</p></div>
+    </aside>
+  </div>
+
+  <div class="modal-overlay" id="order-modal" hidden>
+    <section class="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
+      <div class="drawer-head"><div><p class="eyebrow">ALMOST YOURS</p><h2 id="order-title">Place an order</h2></div><button class="icon-button" id="close-order" aria-label="Close form">×</button></div>
+      <form id="order-form">
+        <label>Full name<input name="name" required minlength="2" placeholder="Your name"></label>
+        <label>Phone number<input name="phone" required type="tel" placeholder="+998 90 123 45 67"></label>
+        <label>Email address <span class="optional">(optional)</span><input name="email" type="email" placeholder="you@example.com"></label>
+        <label>Delivery address<textarea name="address" required rows="2" placeholder="Street, city, building"></textarea></label>
+        <label>Order note <span class="optional">(optional)</span><textarea name="note" rows="2" placeholder="Anything else we should know?"></textarea></label>
+        <div class="form-summary"><span>Order total</span><strong id="form-total">0 UZS</strong></div>
+        <button class="button button-dark full-button" type="submit">Submit order <span>↗</span></button>
+        <p class="tiny-note">Demo only. Do not enter sensitive personal information.</p>
+      </form>
+      <div id="order-success" class="success-message" hidden><span>✳</span><h3>Thank you!</h3><p>Your demo order has been recorded in this browser. Connect the Google Sheets script to receive orders in your spreadsheet.</p><button class="button button-dark full-button" id="finish-order">Back to the bookshelf</button></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
